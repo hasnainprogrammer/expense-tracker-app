@@ -4,14 +4,19 @@ import AddExpense from './components/AddExpense'
 import ExpenseList from './components/ExpenseList'
 
 function App() {
-
   return (
-    <>
+    <div className="app-container">
       <Navbar />
-      <ExpenseSummary />
-      <AddExpense />
-      <ExpenseList />
-    </>
+      <main className="main-content">
+        <div className="top-section">
+          <ExpenseSummary />
+        </div>
+        <div className="bottom-section">
+          <AddExpense />
+          <ExpenseList />
+        </div>
+      </main>
+    </div>
   )
 }
 

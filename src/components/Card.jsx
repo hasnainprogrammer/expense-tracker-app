@@ -1,9 +1,8 @@
-
 function Card({ label, value }) {
   return (
-    <div>
-      <h4>{label}</h4>
-      <h1>{value}</h1>
+    <div className="card">
+      <h4 className="card-label">{label}</h4>
+      <h1 className="card-value">{value}</h1>
     </div>
   )
 }

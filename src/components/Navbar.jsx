@@ -1,10 +1,9 @@
-
 function Navbar() {
   return (
-    <nav>
-      <h2>ExpenseTracker</h2>
-      <button>Light/Dark Mode</button>
-    </nav>
+    <header className="navbar">
+      <h2 className="logo">ExpenseTracker</h2>
+      <button className="theme-toggle">Dark Mode</button>
+    </header>
   )
 }
 
