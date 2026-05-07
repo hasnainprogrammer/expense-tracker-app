@@ -2,6 +2,7 @@ import { Notify } from "notiflix";
 import { useState, useEffect } from "react"
 import { v4 as uuidv4 } from "uuid";
 import { CATEGORIES } from "../constants";
+import { Tag, DollarSign, Calendar, ShoppingCart, Plus, X } from 'lucide-react';
 
 function AddExpense({ onAddNewExpense, editingExpense, onUpdateExpense, onCancelEdit }) {
     const [expense, setExpense] = useState({
@@ -70,17 +71,17 @@ function AddExpense({ onAddNewExpense, editingExpense, onUpdateExpense, onCancel
             <form className="add-expense-form" onSubmit={handleSubmit}>
                 <h2>{editingExpense ? "Edit Expense" : "Add New Expense"}</h2>
                 <div className="form-group">
-                    <label>Title</label>
+                    <label><Tag size={16} style={{ marginRight: '8px' }} />Title</label>
                     <input type="text" id="title" placeholder="e.g. Lunch" value={title} onChange={handleChange} />
                 </div>
 
                 <div className="form-group">
-                    <label>Amount</label>
+                    <label><DollarSign size={16} style={{ marginRight: '8px' }} />Amount</label>
                     <input type="number" id="amount" placeholder="e.g. 15.00" value={amount} onChange={handleChange} />
                 </div>
 
                 <div className="form-group">
-                    <label>Category</label>
+                    <label><ShoppingCart size={16} style={{ marginRight: '8px' }} />Category</label>
                     <div className="select-wrapper">
                         <select id="category" value={category} onChange={handleChange}>
                             <option value="">Select Category</option>
@@ -90,14 +91,22 @@ function AddExpense({ onAddNewExpense, editingExpense, onUpdateExpense, onCancel
                 </div>
 
                 <div className="form-group">
-                    <label>Date</label>
+                    <label><Calendar size={16} style={{ marginRight: '8px' }} />Date</label>
                     <input type="date" id="date" value={date} onChange={handleChange} />
                 </div>
 
                 <div style={{ display: 'flex', gap: '1rem' }}>
-                    <button type="submit" className="btn-primary" style={{ flex: 1 }}>{editingExpense ? "Update" : "Add Expense"}</button>
+                    <button type="submit" className="btn-primary" style={{ flex: 1 }}>
+                        {editingExpense ? (
+                            <><Plus size={16} style={{ marginRight: '8px' }} />Update</>
+                        ) : (
+                            <><Plus size={16} style={{ marginRight: '8px' }} />Add Expense</>
+                        )}
+                    </button>
                     {editingExpense && (
-                        <button type="button" className="btn-delete" style={{ flex: 1 }} onClick={onCancelEdit}>Cancel</button>
+                        <button type="button" className="btn-delete" style={{ flex: 1 }} onClick={onCancelEdit}>
+                            <X size={16} style={{ marginRight: '8px' }} />Cancel
+                        </button>
                     )}
                 </div>
             </form>

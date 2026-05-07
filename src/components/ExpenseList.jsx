@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { capitalizeFirst, formatAmountInPKR, getMonth, isWithinLast7Days } from "../utils/helpers";
 import Filters from "./Filters"
+import { Edit, Trash2, Calendar, Tag } from 'lucide-react'
 
 function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
   const [selectedCategory, setSelectedCategory] = useState("All Categories")
@@ -56,16 +57,28 @@ function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
             <div className="expense-item" key={expense.id}>
               <div className="expense-info">
                 <h3>{capitalizeFirst(expense.title)}</h3>
-                <span className="expense-category">{expense.category}</span>
+                <span className="expense-category">
+                  <Tag size={14} style={{ marginRight: '4px' }} />
+                  {expense.category}
+                </span>
               </div>
               <div className="expense-meta-actions">
                 <div className="expense-meta">
-                  <p className="expense-amount">{formatAmountInPKR(expense.amount)}</p>
-                  <p className="expense-date">{expense.date}</p>
+                  <p className="expense-amount">
+                    {formatAmountInPKR(expense.amount)}
+                  </p>
+                  <p className="expense-date">
+                    <Calendar size={14} style={{ marginRight: '4px' }} />
+                    {expense.date}
+                  </p>
                 </div>
                 <div className="expense-actions">
-                  <button className="btn-edit" onClick={() => onEditExpense(expense)}>Edit</button>
-                  <button className="btn-delete" onClick={() => handleDelete(expense.id)}>Delete</button>
+                  <button className="btn-edit" onClick={() => onEditExpense(expense)}>
+                    <Edit size={16} />
+                  </button>
+                  <button className="btn-delete" onClick={() => handleDelete(expense.id)}>
+                    <Trash2 size={16} />
+                  </button>
                 </div>
               </div>
             </div>

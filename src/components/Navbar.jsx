@@ -1,8 +1,15 @@
+import { Wallet, Sun, Moon } from 'lucide-react'
+
 function Navbar({ onToggleDarkMode, isDarkMode }) {
   return (
     <header className="navbar">
-      <h2 className="logo">ExpenseTracker</h2>
-      <button className="theme-toggle" onClick={onToggleDarkMode}>{isDarkMode ? "Light Mode" : "Dark Mode"}</button>
+      <div className="logo-container">
+        <Wallet className="logo-icon" size={28} />
+        <h2 className="logo">ExpenseTracker</h2>
+      </div>
+      <button className="theme-toggle" onClick={onToggleDarkMode}>
+        {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+      </button>
     </header>
   )
 }

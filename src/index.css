@@ -68,6 +68,16 @@ body {
   z-index: 10;
 }
 
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  color: var(--primary-color);
+}
+
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
@@ -112,13 +122,24 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-icon {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
 .card-label {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
 }
 
 .card-value {
@@ -148,11 +169,17 @@ body {
 }
 
 .form-group label {
-  display: block;
+  display: flex;
+  align-items: center;
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 0.5rem;
   color: var(--text-main);
+}
+
+.form-group label svg {
+  color: var(--primary-color);
+  flex-shrink: 0;
 }
 
 .form-group input,
@@ -179,6 +206,7 @@ body {
 
 .select-wrapper {
   position: relative;
+  display: flex;
 }
 
 .select-wrapper::after {
@@ -266,13 +294,18 @@ body {
 }
 
 .expense-category {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
   background-color: #e0e7ff;
   color: var(--primary-hover);
   border-radius: 9999px;
   font-weight: 500;
+}
+
+.expense-category svg {
+  color: var(--primary-hover);
 }
 
 .expense-meta {
@@ -283,16 +316,48 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.expense-amount svg {
+  color: var(--primary-color);
 }
 
 .expense-date {
   font-size: 0.875rem;
   color: var(--text-muted);
   margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.expense-date svg {
+  color: var(--text-muted);
+}
+
+.filter-select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 5px;
+}
+
+.filter-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .filters-select-wrapper select {
   padding: 0.5rem 1rem;
+  padding-left: 2.5rem;
   padding-right: 2rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -301,7 +366,7 @@ body {
   cursor: pointer;
   appearance: none;
   outline: none;
-  margin: 0 5px;
+  width: 100%;
 }
 
 .filters-select-wrapper select:focus {
@@ -372,6 +437,19 @@ body {
   --text-muted: #9ca3af;
   --border-color: #374151;
   --expense-item-bg: #1f2937;
+}
+
+.dark-mode .filters-select-wrapper select {
+  background-color: var(--expense-item-bg);
+}
+
+.dark-mode .expense-category {
+  background-color: #1e293b;
+  color: #a5b4fc;
+}
+
+.dark-mode .expense-category svg {
+  color: #a5b4fc;
 }
 
 /* Responsive constraints */

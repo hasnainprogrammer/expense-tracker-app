@@ -8,9 +8,20 @@ function ExpenseSummary({ expenses }) {
 
   return (
     <section className="expense-summary">
-      <Card label="Total Spending" value={formatAmountInPKR(totalSpending)} />
-      <Card label="Number of Transactions" value={numberOfTransactions} />
-      <Card label="Top Spending Category" value={expenses.length > 0 ? `${topSpendingCategory.category} (Rs. ${topSpendingCategory.total})` : "N/A"}
+      <Card 
+        label="Total Spending" 
+        value={formatAmountInPKR(totalSpending)} 
+        icon="DollarSign"
+      />
+      <Card 
+        label="Number of Transactions" 
+        value={numberOfTransactions} 
+        icon="Receipt"
+      />
+      <Card 
+        label="Top Spending Category" 
+        value={expenses.length > 0 ? `${topSpendingCategory.category} (Rs ${topSpendingCategory.total})` : "N/A"}
+        icon="TrendingUp"
       />
     </section>
   )
