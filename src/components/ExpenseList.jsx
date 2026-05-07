@@ -4,7 +4,7 @@ import { useState } from "react";
 import { capitalizeFirst, formatAmountInPKR, getMonth, isWithinLast7Days } from "../utils/helpers";
 import Filters from "./Filters"
 
-function ExpenseList({ expenses, onDeleteExpense }) {
+function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
   const [selectedCategory, setSelectedCategory] = useState("All Categories")
   const [selectedTime, setSelectedTime] = useState("All Time")
 
@@ -64,7 +64,7 @@ function ExpenseList({ expenses, onDeleteExpense }) {
                   <p className="expense-date">{expense.date}</p>
                 </div>
                 <div className="expense-actions">
-                  <button className="btn-edit" onClick={() => { }}>Edit</button>
+                  <button className="btn-edit" onClick={() => onEditExpense(expense)}>Edit</button>
                   <button className="btn-delete" onClick={() => handleDelete(expense.id)}>Delete</button>
                 </div>
               </div>

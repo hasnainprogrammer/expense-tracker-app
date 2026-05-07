@@ -1,9 +1,9 @@
 import { Notify } from "notiflix";
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { v4 as uuidv4 } from "uuid";
 import { CATEGORIES } from "../constants";
 
-function AddExpense({ onAddNewExpense }) {
+function AddExpense({ onAddNewExpense, editingExpense, onUpdateExpense, onCancelEdit }) {
     const [expense, setExpense] = useState({
         id: "",
         title: "",
@@ -13,6 +13,14 @@ function AddExpense({ onAddNewExpense }) {
     })
 
     const { title, amount, category, date } = expense;
+
+    useEffect(() => {
+        if (editingExpense) {
+            setExpense(editingExpense);
+        } else {
+            setExpense({ id: "", title: "", amount: 0, category: "", date: "" });
+        }
+    }, [editingExpense]);
 
     const handleChange = function (e) {
         const { id, value } = e.target
@@ -40,9 +48,14 @@ function AddExpense({ onAddNewExpense }) {
             return
         }
 
-        onAddNewExpense({
-            ...expense, id: uuidv4()
-        })
+        if (editingExpense) {
+            onUpdateExpense(expense)
+        } else {
+            onAddNewExpense({
+                ...expense,
+                id: uuidv4()
+            })
+        }
         setExpense({
             id: "",
             title: "",
@@ -55,7 +68,7 @@ function AddExpense({ onAddNewExpense }) {
     return (
         <section className="add-expense-section">
             <form className="add-expense-form" onSubmit={handleSubmit}>
-                <h2>Add New Expense</h2>
+                <h2>{editingExpense ? "Edit Expense" : "Add New Expense"}</h2>
                 <div className="form-group">
                     <label>Title</label>
                     <input type="text" id="title" placeholder="e.g. Lunch" value={title} onChange={handleChange} />
@@ -81,7 +94,12 @@ function AddExpense({ onAddNewExpense }) {
                     <input type="date" id="date" value={date} onChange={handleChange} />
                 </div>
 
-                <button type="submit" className="btn-primary">Add Expense</button>
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                    <button type="submit" className="btn-primary" style={{ flex: 1 }}>{editingExpense ? "Update" : "Add Expense"}</button>
+                    {editingExpense && (
+                        <button type="button" className="btn-delete" style={{ flex: 1 }} onClick={onCancelEdit}>Cancel</button>
+                    )}
+                </div>
             </form>
         </section>
     )
