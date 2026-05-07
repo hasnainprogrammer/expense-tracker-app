@@ -13,6 +13,7 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --radius-md: 0.5rem;
   --radius-lg: 1rem;
+  --expense-item-bg: #fafafa;
 }
 
 * {
@@ -163,7 +164,7 @@ body {
   font-size: 1rem;
   font-family: inherit;
   color: var(--text-main);
-  background-color: #fafafa;
+  background-color: var(--expense-item-bg);
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
   appearance: none;
@@ -173,7 +174,7 @@ body {
 .form-group select:focus {
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-  background-color: #fff;
+  background-color: var(--expense-item-bg);
 }
 
 .select-wrapper {
@@ -249,11 +250,10 @@ body {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   transition: all 0.2s;
-  background-color: #fafafa;
+  background-color: var(--expense-item-bg);
 }
 
 .expense-item:hover {
-  background-color: #fff;
   border-color: var(--primary-color);
   box-shadow: 0 2px 4px rgba(99, 102, 241, 0.05);
 }
@@ -363,6 +363,15 @@ body {
 
 .btn-delete:hover {
   background-color: #dc2626;
+}
+
+.dark-mode {
+  --bg-color: #1f2937;
+  --card-bg: #111827;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --border-color: #374151;
+  --expense-item-bg: #1f2937;
 }
 
 /* Responsive constraints */

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Navbar from './components/Navbar'
 import ExpenseSummary from './components/ExpenseSummary'
@@ -7,8 +7,16 @@ import ExpenseList from './components/ExpenseList'
 
 function App() {
   const [expenses, setExpenses] = useState([])
-
+  const [isDarkMode, setIsDarkMode] = useState(false)
   const [editingExpense, setEditingExpense] = useState(null)
+
+  useEffect(function () {
+    if (isDarkMode) {
+      document.body.classList.add("dark-mode")
+    } else {
+      document.body.classList.remove("dark-mode")
+    }
+  }, [isDarkMode])
 
   const handleUpdateExpense = function (updatedExpense) {
     setExpenses(prevExpenses =>
@@ -29,9 +37,13 @@ function App() {
     setExpenses(prevExpenses => prevExpenses.filter(expense => expense.id !== id))
   }
 
+  const handleToggleDarkMode = function () {
+    setIsDarkMode(prevMode => !prevMode)
+  }
+
   return (
     <div className="app-container">
-      <Navbar />
+      <Navbar onToggleDarkMode={handleToggleDarkMode} isDarkMode={isDarkMode} />
       <main className="main-content">
         <div className="top-section">
           <ExpenseSummary expenses={expenses} />
