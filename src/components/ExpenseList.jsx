@@ -13,7 +13,7 @@ function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
   const handleDelete = function (id) {
     Confirm.show(
       'Delete Expense',
-      'Are you sure?',
+      'Are you sure you want to delete this expense?',
       'Yes',
       'No',
       () => onDeleteExpense(id),

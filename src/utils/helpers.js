@@ -10,7 +10,6 @@ export const getMonth = () => getLocalISOString(new Date()).slice(0, 7);
 export const isWithinLast7Days = (dateStr) => {
     const expenseDate = new Date(dateStr);
     const today = new Date();
-    // Neutralize time to strictly compare calendar dates
     expenseDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
     const diffTime = Math.abs(today - expenseDate);

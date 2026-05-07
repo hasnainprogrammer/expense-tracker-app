@@ -440,7 +440,7 @@ body {
 }
 
 .dark-mode .filters-select-wrapper select {
-  background-color: var(--expense-item-bg);
+  background-color: #eee;
 }
 
 .dark-mode .expense-category {
