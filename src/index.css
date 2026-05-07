@@ -121,7 +121,7 @@ body {
 }
 
 .card-value {
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -301,10 +301,30 @@ body {
   cursor: pointer;
   appearance: none;
   outline: none;
+  margin: 0 5px;
 }
 
 .filters-select-wrapper select:focus {
   border-color: var(--primary-color);
+}
+
+.no-expenses {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem;
+  font-size: 1.25rem;
+}
+
+.btn-delete {
+  padding: 0.5rem 1rem;
+  background-color: var(--text-muted);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
 }
 
 /* Responsive constraints */

@@ -1,11 +1,17 @@
+import { formatAmountInPKR, getHighestSpendingCategory } from '../utils/helpers';
 import Card from './Card'
 
-function ExpenseSummary() {
+function ExpenseSummary({ expenses }) {
+  const totalSpending = expenses.reduce((acc, expense) => acc + Number(expense.amount), 0);
+  const numberOfTransactions = expenses.length;
+  const topSpendingCategory = getHighestSpendingCategory(expenses)
+
   return (
     <section className="expense-summary">
-      <Card label="Total Spending" value="$3,000" />
-      <Card label="Transactions" value="100" />
-      <Card label="Top Category" value="Food ($2k)" />
+      <Card label="Total Spending" value={formatAmountInPKR(totalSpending)} />
+      <Card label="Number of Transactions" value={numberOfTransactions} />
+      <Card label="Top Spending Category" value={expenses.length > 0 ? `${topSpendingCategory.category} (Rs. ${topSpendingCategory.total})` : "N/A"}
+      />
     </section>
   )
 }
