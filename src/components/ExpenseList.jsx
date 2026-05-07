@@ -58,11 +58,16 @@ function ExpenseList({ expenses, onDeleteExpense }) {
                 <h3>{capitalizeFirst(expense.title)}</h3>
                 <span className="expense-category">{expense.category}</span>
               </div>
-              <div className="expense-meta">
-                <p className="expense-amount">{formatAmountInPKR(expense.amount)}</p>
-                <p className="expense-date">{expense.date}</p>
+              <div className="expense-meta-actions">
+                <div className="expense-meta">
+                  <p className="expense-amount">{formatAmountInPKR(expense.amount)}</p>
+                  <p className="expense-date">{expense.date}</p>
+                </div>
+                <div className="expense-actions">
+                  <button className="btn-edit" onClick={() => { }}>Edit</button>
+                  <button className="btn-delete" onClick={() => handleDelete(expense.id)}>Delete</button>
+                </div>
               </div>
-              <button className="btn-delete" onClick={() => handleDelete(expense.id)}>Delete</button>
             </div>
           ))}
         </div>
